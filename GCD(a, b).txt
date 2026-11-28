@@ -1,0 +1,31 @@
+GCD(a, b)
+	if (a == 0)
+		return b
+	return GCD(b % a, a)
+
+Main(A, N)
+	//S[k] = GCD of elements of A[1 .. k]
+	S = [S[1] .. S[N]]
+	S[1] = A[1]
+
+	//M[k] = GCD of elements of A[(N-k+1) .. N]
+	M = [M[1] .. M[N]]
+	M[1] = A[N]
+
+	//G[k] = GCD of elements of A[1 .. (i-1),(i+1) .. N)]
+	G = G[1 .. N]
+
+	maxIndex = 1
+	for k = 2 to N
+		S[k] = GCD(S[k - 1], A[k])
+		M[k] = GCD(M[k - 1], A[N - k + 1])
+	G[1] = M[N - 1]
+	G[N] = S[N - 1]
+	for k = 2 to N - 1
+		G[k] = GCD(S[k-1], M[N-k])
+		if(G[k] > G[maxIndex])
+			maxIndex = k
+	if(G[N] > G[maxIndex])
+		maxIndex = N
+	A[maxIndex] = G[maxIndex]
+	return A[maxIndex]
